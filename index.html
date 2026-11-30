@@ -1,22 +1,224 @@
 <!DOCTYPE html>
-<html lang="rw">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Nexura Dynamics</title>
-</head>
-  <meta charset="UTF-8">
-  <title>JVortex Dynamics</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-  <button onclick="installApp()">Download App</button>
-<script src="app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uwijuru Josue | Entry-Level AI Data Annotator</title>
+<meta name="description" content="Uwijuru Josue, entry-level AI data annotator in Rwanda. Transcription, translation and AI response evaluation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F6F8;
+  --card:#FFFFFF;
+  --ink:#0E2A3B;
+  --muted:#4A6272;
+  --line:#CBD8E0;
+  --green:#14704A;
+  --sun:#F4C430;
+  --sky:#1C6FB8;
+  --head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"Public Sans",Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px}
+a{color:var(--sky)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
 
+/* Top bar */
+.bar{border-bottom:1px solid var(--line);background:var(--card)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px;gap:12px;flex-wrap:wrap}
+.bar strong{font-family:var(--head);font-size:1.05rem}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem}
+.bar nav a{color:var(--ink);text-decoration:none;font-weight:500}
+.bar nav a:hover{text-decoration:underline}
 
+/* Hero */
+.hero{padding:44px 0 36px}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(2.4rem,9vw,4.2rem);line-height:1.02;letter-spacing:-.02em}
+.role{margin-top:10px;font-size:1.15rem;color:var(--green);font-weight:600}
+.lead{margin-top:16px;max-width:60ch;color:var(--muted)}
+
+/* The memorable part: an annotated sample, like a labelled data row */
+.sample{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+.sample-title{font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:flex-end}
+.tok{display:flex;flex-direction:column;gap:4px}
+.tok span.w{font-family:var(--head);font-weight:700;font-size:clamp(1.15rem,4.6vw,1.6rem);padding:2px 6px;border-bottom:4px solid var(--sun);background:linear-gradient(transparent 55%,rgba(244,196,48,.3) 55%)}
+.tok.b span.w{border-color:var(--sky);background:linear-gradient(transparent 55%,rgba(28,111,184,.18) 55%)}
+.tok.g span.w{border-color:var(--green);background:linear-gradient(transparent 55%,rgba(20,112,74,.18) 55%)}
+.tok em{font-style:normal;font-size:.72rem;color:var(--muted);padding-left:6px}
+.trans{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted)}
+.trans b{color:var(--ink)}
+.hl{animation:pulse 1.6s ease-out 1}
+@keyframes pulse{from{background-size:0 100%}to{background-size:100% 100%}}
+
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;padding:11px 18px;border-radius:4px;font-weight:600;text-decoration:none;font-size:.96rem;border:2px solid var(--ink);cursor:pointer;font-family:var(--body)}
+.btn.main{background:var(--ink);color:#fff}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--sun);color:var(--ink);border-color:var(--ink)}
+
+/* Sections */
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--head);font-size:1.7rem;margin-bottom:16px;letter-spacing:-.01em}
+h3{font-family:var(--head);font-size:1.2rem}
+.meta{color:var(--muted);font-size:.94rem}
+ul.plain{list-style:none;display:grid;gap:8px;margin-top:12px}
+ul.plain li{padding-left:22px;position:relative}
+ul.plain li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:3px;background:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.92rem}
+.lang{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.lang:last-child{border-bottom:0}
+.lang span:last-child{color:var(--muted)}
+footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+@media (prefers-reduced-motion:reduce){.hl{animation:none}html{scroll-behavior:auto}}
+@media print{.bar,.contact,footer{display:none}body{background:#fff}section{break-inside:avoid}}
+</style>
+</head>
 <body>
-  <h1>Murakaza neza kuri JVortex Dynamics</h1>
-  <p>Dutanga serivisi: gusana ibikoresho bya electronics, gushyiraho security systems, gukora websites na apps, no kwamamaza.</p>
 
-  <!-- Buto yo kwerekana ko ari PWA -->
-  <button onclick="alert('Install JVortex Dynamics App!')">Download App</button>
+<header class="bar">
+  <div class="wrap">
+    <strong>Uwijuru Josue</strong>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#languages">Languages</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero" id="top">
+    <h1>Uwijuru Josue</h1>
+    <p class="role">Entry-Level AI Data Annotator | Transcription &amp; Translation</p>
+    <p class="lead">Technology graduate from Rwanda. I label, transcribe and translate data carefully, so AI models can learn from it.</p>
+
+    <div class="sample" aria-label="Example of a labelled Kinyarwanda to English sentence">
+      <p class="sample-title">A sample of my work: one Kinyarwanda sentence, labelled and translated</p>
+      <div class="row">
+        <div class="tok"><span class="w hl">Mwaramutse,</span><em>greeting</em></div>
+        <div class="tok b"><span class="w hl">nitwa</span><em>intro verb</em></div>
+        <div class="tok g"><span class="w hl">Josue.</span><em>name</em></div>
+      </div>
+      <p class="trans"><b>English:</b> Good morning, my name is Josue.</p>
+    </div>
+
+    <div class="contact">
+      <a class="btn main" href="mailto:wrforall@gmail.com">Email me</a>
+      <a class="btn alt" href="tel:+250794483657">Call +250 794 483 657</a>
+      <button class="btn alt" onclick="window.print()">Save as PDF</button>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>Professional summary</h2>
+    <p>Motivated and detail-oriented technology graduate with a Level 5 TVET qualification in Electronics and Telecommunications from RP Kigali College. Interested in Artificial Intelligence, data annotation, transcription, translation and AI response evaluation. Fluent in Kinyarwanda with advanced English communication skills. A fast learner with leadership, communication and problem-solving abilities.</p>
+    <p class="meta" style="margin-top:12px">Location: Rwanda</p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="box">
+      <h3>TVET Level 5: Electronics and Telecommunications</h3>
+      <p class="meta">RP Kigali College, Rwanda &middot; Completed</p>
+      <p style="margin-top:12px">Relevant subjects</p>
+      <div class="chips">
+        <span class="chip">Electronics and Telecommunications</span>
+        <span class="chip">Artificial Intelligence</span>
+        <span class="chip">Python Programming</span>
+        <span class="chip">Computer Networks</span>
+        <span class="chip">Embedded Systems</span>
+        <span class="chip">Automation</span>
+        <span class="chip">Mathematics and Physics</span>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:14px">
+      <h3>Maxwell Leadership Program</h3>
+      <p class="meta">Leadership training and certification</p>
+      <ul class="plain">
+        <li>Completed leadership training.</li>
+        <li>Received a certificate.</li>
+        <li>Developed leadership, communication and teamwork skills.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="box">
+        <h3>Technical</h3>
+        <ul class="plain">
+          <li>Artificial Intelligence fundamentals</li>
+          <li>Data collection and organization</li>
+          <li>Computer and smartphone applications</li>
+          <li>Basic Python programming</li>
+          <li>Electronics and telecommunications</li>
+          <li>Attention to detail and problem-solving</li>
+          <li>Willing to learn AI data annotation tools</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Personal strengths</h3>
+        <ul class="plain">
+          <li>Leadership and teamwork</li>
+          <li>Strong communication</li>
+          <li>Fast learner</li>
+          <li>Reliable and responsible</li>
+          <li>Good attention to detail</li>
+          <li>Follows instructions well</li>
+          <li>Adaptable, manages time well</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages">
+    <h2>Languages</h2>
+    <div class="box">
+      <div class="lang"><span>Kinyarwanda</span><span>Native</span></div>
+      <div class="lang"><span>English</span><span>Advanced</span></div>
+      <!-- Change the levels below, for example: Intermediate -->
+      <div class="lang"><span>French</span><span>Add your level</span></div>
+      <div class="lang"><span>Swahili</span><span>Add your level</span></div>
+    </div>
+  </section>
+
+  <section id="objective">
+    <h2>Career objective</h2>
+    <p>To contribute to AI development projects by providing accurate data annotation, transcription, translation and evaluation services, while building professional experience in Artificial Intelligence.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <ul class="plain">
+      <li>Email: <a href="mailto:wrforall@gmail.com">wrforall@gmail.com</a></li>
+      <li>Phone: <a href="tel:+250794483657">+250 794 483 657</a></li>
+      <li>Location: Rwanda</li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="y"></span> Uwijuru Josue</div>
+</footer>
+
+<script>document.getElementById("y").textContent=new Date().getFullYear();</script>
 </body>
 </html>
